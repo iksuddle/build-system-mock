@@ -35,8 +35,8 @@ where
         return Err(BuildError::InvalidJobLimit);
     }
 
-    let actions_map: HashMap<ActionId, Action> = actions.iter().map(|&a| (a.id, a)).collect();
     let actions_sequence = planner::plan(actions)?;
+    let actions_map: HashMap<ActionId, Action> = actions.iter().map(|&a| (a.id, a)).collect();
 
     let mut artifacts: Artifacts = HashMap::new();
 
