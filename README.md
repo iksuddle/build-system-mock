@@ -1,22 +1,9 @@
 # Firmware Build Lab
 
-A three-day, test-driven Rust project for a 60-minute CoderPad interview. **You write the planner, Tokio runner, firmware build graph, and incremental cache.** The starter provides the types, function signatures, and tests. The tests use fake workers so you can focus on the behavior of a build system.
+A small, test-driven build-system exercise using a mock firmware pipeline.
 
-Allow about two hours per day before Wednesday. Each day has its own test target:
+The test suite simulates building firmware for a virtual device and running it against a hardware model.
 
-| Day | Build | Test target |
-| --- | --- | --- |
-| 1 | Validate a DAG, compute a build order, and run actions sequentially | `day1_graph` |
-| 2 | Run independent actions concurrently; enforce limits, deadlines, and fail-fast behavior | `day2_tokio` |
-| 3 | Describe a firmware build and simulation, add an action cache, and do a timed mock | `day3_incremental` |
+Because the controller and device model don't depend on each other, the runner should compile them concurrently. The simulation must wait until both inputs are ready. If you modify only the simulation scenario, the runner should reuse the cached firmware and model from the previous run and re-execute only the final simulation step.
 
-## Start with one red test
-
-```sh
-cargo test --locked --no-run
-cargo test --locked --test day1_graph plan_orders_an_unordered_diamond
-```
-
-The first command should compile all the tests. The second should fail at the `todo!()` in [`src/planner.rs`](src/planner.rs). Make one test pass, run the rest of that day's suite, and use the next failure to choose what to implement. Earlier milestones should stay green as you move forward. Run `cargo test --locked` once you've completed all three days.
-
-Use the [day-by-day guide](docs/practice.md) for the six-hour schedule and the [CoderPad prompt](docs/coderpad.md) for the final hour. The Tokio performance tests use **virtual time and worker event traces**. They check that your scheduler overlaps work and releases dependents promptly without relying on how fast your laptop is.
+The goal is to make (build systems and async Rust) fundamentals stick by hacking together something small using both. To try the exercise yourself, start from the first commit, which contains the starter code and tests, and consult the [practice guide](docs/practice.md). I don't want to give you an estimate of how long it'd take, but you can probably get a good idea by looking at [the tests](tests/).

@@ -48,7 +48,7 @@ cargo test --locked --test day1_graph
 | 0–10    | Predict what should run after a scenario change and after a firmware source edit. Explain why a cache key for `simulate` needs both its configuration and the bytes of its inputs.                                                                                     |
 | 10–50   | Describe the four-action firmware graph in [`src/firmware.rs`](../src/firmware.rs). Implement `action_key` and `execute_cached` in [`src/cache.rs`](../src/cache.rs), one test at a time. Cache only successes, and keep the mutex guard out of the worker's `.await`. |
 | 50–60   | Run all tests. Explain the cold build, warm build, scenario change, and source edit: which actions actually ran, and why?                                                                                                                                              |
-| 60–120  | Do the [60-minute CoderPad mock](coderpad.md) in a scratch copy. No notes or completed runner open during the mock.                                                                                                                                                    |
+| 60–120  | Try the [60-minute scheduler challenge](scheduler-challenge.md) in a scratch copy without referring to your completed runner. |
 
 ```sh
 cargo test --locked --test day3_incremental recipe_

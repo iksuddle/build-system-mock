@@ -1,4 +1,4 @@
-# CoderPad mock: bounded async build execution
+# Scheduler challenge: bounded async build execution
 
 Do this after the practice milestones. Give yourself a blank `build` function in a scratch copy. The graph planner is provided for this mock: it returns a valid topological order or a graph error.
 
