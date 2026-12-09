@@ -3,7 +3,7 @@ pub mod firmware;
 pub mod planner;
 pub mod runner;
 
-use std::collections::HashMap;
+use std::{collections::HashMap, fmt::Display};
 
 pub type ActionId = &'static str;
 pub type Artifact = String;
@@ -15,6 +15,20 @@ pub enum ActionKind {
     Compile,
     Link,
     Simulate,
+}
+
+impl Display for ActionKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(
+            f,
+            "{}",
+            match self {
+                ActionKind::Compile => "compile",
+                ActionKind::Link => "link",
+                ActionKind::Simulate => "simulate",
+            }
+        )
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
